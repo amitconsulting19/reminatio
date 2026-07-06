@@ -12,8 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as RequestAccessRouteImport } from './routes/request-access'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as AuditRouteImport } from './routes/audit'
 import { Route as AccountLockedRouteImport } from './routes/account-locked'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SessionsNewRouteImport } from './routes/sessions.new'
+import { Route as SessionsIdRecordRouteImport } from './routes/sessions.$id.record'
+import { Route as SessionsIdM4RouteImport } from './routes/sessions.$id.m4'
+import { Route as SessionsIdM3RouteImport } from './routes/sessions.$id.m3'
+import { Route as SessionsIdM2RouteImport } from './routes/sessions.$id.m2'
+import { Route as SessionsIdM1RouteImport } from './routes/sessions.$id.m1'
 
 const RequestAccessRoute = RequestAccessRouteImport.update({
   id: '/request-access',
@@ -30,6 +38,16 @@ const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuditRoute = AuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AccountLockedRoute = AccountLockedRouteImport.update({
   id: '/account-locked',
   path: '/account-locked',
@@ -40,59 +58,145 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SessionsNewRoute = SessionsNewRouteImport.update({
+  id: '/sessions/new',
+  path: '/sessions/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsIdRecordRoute = SessionsIdRecordRouteImport.update({
+  id: '/sessions/$id/record',
+  path: '/sessions/$id/record',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsIdM4Route = SessionsIdM4RouteImport.update({
+  id: '/sessions/$id/m4',
+  path: '/sessions/$id/m4',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsIdM3Route = SessionsIdM3RouteImport.update({
+  id: '/sessions/$id/m3',
+  path: '/sessions/$id/m3',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsIdM2Route = SessionsIdM2RouteImport.update({
+  id: '/sessions/$id/m2',
+  path: '/sessions/$id/m2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SessionsIdM1Route = SessionsIdM1RouteImport.update({
+  id: '/sessions/$id/m1',
+  path: '/sessions/$id/m1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account-locked': typeof AccountLockedRoute
+  '/audit': typeof AuditRoute
+  '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/request-access': typeof RequestAccessRoute
+  '/sessions/new': typeof SessionsNewRoute
+  '/sessions/$id/m1': typeof SessionsIdM1Route
+  '/sessions/$id/m2': typeof SessionsIdM2Route
+  '/sessions/$id/m3': typeof SessionsIdM3Route
+  '/sessions/$id/m4': typeof SessionsIdM4Route
+  '/sessions/$id/record': typeof SessionsIdRecordRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account-locked': typeof AccountLockedRoute
+  '/audit': typeof AuditRoute
+  '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/request-access': typeof RequestAccessRoute
+  '/sessions/new': typeof SessionsNewRoute
+  '/sessions/$id/m1': typeof SessionsIdM1Route
+  '/sessions/$id/m2': typeof SessionsIdM2Route
+  '/sessions/$id/m3': typeof SessionsIdM3Route
+  '/sessions/$id/m4': typeof SessionsIdM4Route
+  '/sessions/$id/record': typeof SessionsIdRecordRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account-locked': typeof AccountLockedRoute
+  '/audit': typeof AuditRoute
+  '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/request-access': typeof RequestAccessRoute
+  '/sessions/new': typeof SessionsNewRoute
+  '/sessions/$id/m1': typeof SessionsIdM1Route
+  '/sessions/$id/m2': typeof SessionsIdM2Route
+  '/sessions/$id/m3': typeof SessionsIdM3Route
+  '/sessions/$id/m4': typeof SessionsIdM4Route
+  '/sessions/$id/record': typeof SessionsIdRecordRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/account-locked'
+    | '/audit'
+    | '/dashboard'
     | '/forgot-password'
     | '/login'
     | '/request-access'
+    | '/sessions/new'
+    | '/sessions/$id/m1'
+    | '/sessions/$id/m2'
+    | '/sessions/$id/m3'
+    | '/sessions/$id/m4'
+    | '/sessions/$id/record'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/account-locked'
+    | '/audit'
+    | '/dashboard'
     | '/forgot-password'
     | '/login'
     | '/request-access'
+    | '/sessions/new'
+    | '/sessions/$id/m1'
+    | '/sessions/$id/m2'
+    | '/sessions/$id/m3'
+    | '/sessions/$id/m4'
+    | '/sessions/$id/record'
   id:
     | '__root__'
     | '/'
     | '/account-locked'
+    | '/audit'
+    | '/dashboard'
     | '/forgot-password'
     | '/login'
     | '/request-access'
+    | '/sessions/new'
+    | '/sessions/$id/m1'
+    | '/sessions/$id/m2'
+    | '/sessions/$id/m3'
+    | '/sessions/$id/m4'
+    | '/sessions/$id/record'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountLockedRoute: typeof AccountLockedRoute
+  AuditRoute: typeof AuditRoute
+  DashboardRoute: typeof DashboardRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   RequestAccessRoute: typeof RequestAccessRoute
+  SessionsNewRoute: typeof SessionsNewRoute
+  SessionsIdM1Route: typeof SessionsIdM1Route
+  SessionsIdM2Route: typeof SessionsIdM2Route
+  SessionsIdM3Route: typeof SessionsIdM3Route
+  SessionsIdM4Route: typeof SessionsIdM4Route
+  SessionsIdRecordRoute: typeof SessionsIdRecordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -118,6 +222,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audit': {
+      id: '/audit'
+      path: '/audit'
+      fullPath: '/audit'
+      preLoaderRoute: typeof AuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/account-locked': {
       id: '/account-locked'
       path: '/account-locked'
@@ -132,15 +250,65 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sessions/new': {
+      id: '/sessions/new'
+      path: '/sessions/new'
+      fullPath: '/sessions/new'
+      preLoaderRoute: typeof SessionsNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$id/record': {
+      id: '/sessions/$id/record'
+      path: '/sessions/$id/record'
+      fullPath: '/sessions/$id/record'
+      preLoaderRoute: typeof SessionsIdRecordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$id/m4': {
+      id: '/sessions/$id/m4'
+      path: '/sessions/$id/m4'
+      fullPath: '/sessions/$id/m4'
+      preLoaderRoute: typeof SessionsIdM4RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$id/m3': {
+      id: '/sessions/$id/m3'
+      path: '/sessions/$id/m3'
+      fullPath: '/sessions/$id/m3'
+      preLoaderRoute: typeof SessionsIdM3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$id/m2': {
+      id: '/sessions/$id/m2'
+      path: '/sessions/$id/m2'
+      fullPath: '/sessions/$id/m2'
+      preLoaderRoute: typeof SessionsIdM2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sessions/$id/m1': {
+      id: '/sessions/$id/m1'
+      path: '/sessions/$id/m1'
+      fullPath: '/sessions/$id/m1'
+      preLoaderRoute: typeof SessionsIdM1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountLockedRoute: AccountLockedRoute,
+  AuditRoute: AuditRoute,
+  DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   RequestAccessRoute: RequestAccessRoute,
+  SessionsNewRoute: SessionsNewRoute,
+  SessionsIdM1Route: SessionsIdM1Route,
+  SessionsIdM2Route: SessionsIdM2Route,
+  SessionsIdM3Route: SessionsIdM3Route,
+  SessionsIdM4Route: SessionsIdM4Route,
+  SessionsIdRecordRoute: SessionsIdRecordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
