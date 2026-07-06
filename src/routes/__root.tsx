@@ -11,22 +11,24 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/Toaster";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-bg px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
+        <h1 className="text-7xl text-cream" style={{ fontFamily: "var(--font-display)", fontWeight: 300 }}>404</h1>
+        <h2 className="mt-4 text-xl text-g900" style={{ fontFamily: "var(--font-display)" }}>Page not found</h2>
+        <p className="mt-2 text-sm text-g600">
+          The path you're looking for does not exist in the decision ledger.
         </p>
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-p800 px-6 py-2 text-[0.72rem] uppercase text-cream tracking-[0.14em] hover:bg-p700 transition-colors"
+            style={{ fontFamily: "var(--font-mono)" }}
           >
-            Go home
+            Return home
           </Link>
         </div>
       </div>
@@ -42,13 +44,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-screen items-center justify-center bg-bg px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
+        <h1 className="text-xl text-cream" style={{ fontFamily: "var(--font-display)" }}>
           This page didn't load
         </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Something went wrong on our end. You can try refreshing or head back home.
+        <p className="mt-2 text-sm text-g600">
+          Something went wrong. Try again or return home.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
@@ -56,15 +58,17 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-p800 px-6 py-2 text-[0.72rem] uppercase text-cream tracking-[0.14em] hover:bg-p700 transition-colors"
+            style={{ fontFamily: "var(--font-mono)" }}
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-bd-strong px-6 py-2 text-[0.72rem] uppercase text-g700 tracking-[0.14em] hover:bg-p50 transition-colors"
+            style={{ fontFamily: "var(--font-mono)" }}
           >
-            Go home
+            Home
           </a>
         </div>
       </div>
@@ -77,21 +81,31 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Auxilium One Brain — Decision Intelligence Platform" },
+      {
+        name: "description",
+        content:
+          "Immutable decision ledger for mining, energy, and infrastructure. Capture the rationale behind high-stakes decisions with ROAM scoring, Monte Carlo simulation, bow-tie risk analysis, and cryptographically sealed audit trails.",
+      },
+      { name: "author", content: "Auxilium" },
+      { property: "og:title", content: "Auxilium One Brain — Decision Intelligence Platform" },
+      {
+        property: "og:description",
+        content:
+          "Cryptographically sealed decision ledger for resource-sector organisations. Solve institutional amnesia. Prevent strategic dilution.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: appCss },
+      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: appCss,
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Barlow:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
   shellComponent: RootShell,
@@ -119,8 +133,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <a href="#main" className="skip-link">Skip to main content</a>
       <Outlet />
+      <Toaster />
     </QueryClientProvider>
   );
 }
