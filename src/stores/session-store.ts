@@ -92,10 +92,13 @@ export const useSessionStore = create<SessionState>()(
         set((s) => {
           const n = s.variables.length;
           if (n === 0) return s;
-          const base = Math.floor(100 / n);
-          const rem = 100 - base * n;
+          const each = Math.floor(100 / n);
+          const remainder = 100 - each * n;
           return {
-            variables: s.variables.map((v, i) => ({ ...v, weight: base + (i === 0 ? rem : 0) })),
+            variables: s.variables.map((v, i) => ({
+              ...v,
+              weight: Math.min(40, each + (i === 0 ? remainder : 0)),
+            })),
           };
         }),
 

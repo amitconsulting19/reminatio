@@ -11,6 +11,7 @@ type NotifState = {
   setTab: (t: NotifState["activeTab"]) => void;
   setPanelOpen: (o: boolean) => void;
   togglePanel: () => void;
+  closePanel: () => void;
 };
 
 export const useNotifStore = create<NotifState>()(
@@ -28,6 +29,7 @@ export const useNotifStore = create<NotifState>()(
       setTab: (activeTab) => set({ activeTab }),
       setPanelOpen: (panelOpen) => set({ panelOpen }),
       togglePanel: () => set((s) => ({ panelOpen: !s.panelOpen })),
+      closePanel: () => set({ panelOpen: false }),
     }),
     {
       name: "auxilium-notif",

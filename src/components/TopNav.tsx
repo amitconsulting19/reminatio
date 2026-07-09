@@ -24,6 +24,7 @@ export function TopNav({ context }: { context?: string }) {
   const user = useAppStore((s) => s.currentUser);
   const notifications = useNotifStore((s) => s.notifications);
   const togglePanel = useNotifStore((s) => s.togglePanel);
+  const closePanel = useNotifStore((s) => s.closePanel);
   const panelOpen = useNotifStore((s) => s.panelOpen);
   const unread = unreadCount(notifications);
 
@@ -98,7 +99,8 @@ export function TopNav({ context }: { context?: string }) {
           type="button"
           onClick={() => {
             logout();
-            toast.info("Signed out");
+            closePanel();
+            toast.info("You have been signed out");
             nav({ to: "/login" });
           }}
           title="Sign out"
