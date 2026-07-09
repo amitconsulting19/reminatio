@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import { useEffect } from "react";
+import { useRouterState } from "@tanstack/react-router";
 import { TopNav } from "@/components/TopNav";
 import { Sidebar } from "@/components/Sidebar";
 import { useGateToastConsumer } from "@/hooks/use-gate-toast";
@@ -13,6 +15,18 @@ export function AppShell({
   children: ReactNode;
 }) {
   useGateToastConsumer();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  // Reset scroll to top on route change — mirrors spec §21.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const el = document.querySelector<HTMLElement>(
+      ".main, .dr-main, .al-main, .lp-scroll, .wiz-right, #main",
+    );
+    if (el) el.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className="min-h-screen bg-bg text-g900">
       <TopNav context={context} />
