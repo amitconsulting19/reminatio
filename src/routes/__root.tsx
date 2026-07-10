@@ -81,21 +81,25 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Auxilium One Brain — Decision Intelligence Platform" },
+      { title: "Reminatio — Decision Intelligence Platform" },
       {
         name: "description",
         content:
-          "Immutable decision ledger for mining, energy, and infrastructure. Capture the rationale behind high-stakes decisions with ROAM scoring, Monte Carlo simulation, bow-tie risk analysis, and cryptographically sealed audit trails.",
+          "Cryptographically sealed decision ledger for mining, energy, and infrastructure organisations.",
       },
       { name: "author", content: "Auxilium" },
-      { property: "og:title", content: "Auxilium One Brain — Decision Intelligence Platform" },
+      { property: "og:title", content: "Reminatio — Decision Intelligence Platform" },
       {
         property: "og:description",
         content:
-          "Cryptographically sealed decision ledger for resource-sector organisations. Solve institutional amnesia. Prevent strategic dilution.",
+          "Cryptographically sealed decision ledger for mining, energy, and infrastructure organisations.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Reminatio — Decision Intelligence Platform" },
+      { name: "twitter:description", content: "Cryptographically sealed decision ledger for mining, energy, and infrastructure organisations." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ed448b3f-d232-4381-9288-b1c260cb43ca/id-preview-90c85f71--6008e967-9b9d-4d7a-a88c-f53739e6e327.lovable.app-1783658263648.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ed448b3f-d232-4381-9288-b1c260cb43ca/id-preview-90c85f71--6008e967-9b9d-4d7a-a88c-f53739e6e327.lovable.app-1783658263648.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },

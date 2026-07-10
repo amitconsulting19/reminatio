@@ -6,7 +6,7 @@ import { ArrowRight, Shield, GitBranch, Users, Sparkles } from "lucide-react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Auxilium One Brain — Decision Intelligence Platform" },
+      { title: "Reminatio — Decision Intelligence Platform" },
       {
         name: "description",
         content:
