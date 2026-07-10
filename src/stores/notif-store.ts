@@ -34,9 +34,16 @@ export const useNotifStore = create<NotifState>()(
     {
       name: "auxilium-notif",
       storage: createJSONStorage(() =>
-        typeof window !== "undefined" ? window.sessionStorage : (undefined as unknown as Storage),
+        typeof window !== "undefined"
+          ? window.sessionStorage
+          : ({
+              getItem: () => null,
+              setItem: () => undefined,
+              removeItem: () => undefined,
+            } as unknown as Storage),
       ),
       partialize: (s) => ({ notifications: s.notifications }),
+      skipHydration: true,
     },
   ),
 );

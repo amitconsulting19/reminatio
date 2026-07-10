@@ -69,11 +69,15 @@ export function canAccess(pathname: string): { ok: boolean; reason?: GateReason;
 
 /** For use in a route's beforeLoad: throws redirect + queues a gate toast. */
 export function guardBeforeLoad(pathname: string) {
+  // Only guard in the browser — SSR has no access to the persisted client
+  // store (sessionStorage), so running the guard server-side always
+  // redirects to /login and breaks direct navigation / refresh.
+  if (typeof window === "undefined") return;
+
   const result = canAccess(pathname);
   if (result.ok) return;
 
-  // Defer toast to after redirect so it renders on the destination page.
-  if (typeof window !== "undefined" && result.message) {
+  if (result.message) {
     sessionStorage.setItem(
       "auxilium-gate-toast",
       JSON.stringify({ message: result.message, reason: result.reason }),

@@ -15,7 +15,11 @@ export function ModuleBar({ active }: { active: Active }) {
   const nav = useNavigate();
   const sessionId = useSessionStore((s) => s.activeSessionId);
   const cps = useSessionStore((s) => s.cpsData);
-  const done = useAppStore((s) => ({ 1: s.m1Done, 2: s.m2Done, 3: s.m3Done, 4: s.m4Done }));
+  const m1Done = useAppStore((s) => s.m1Done);
+  const m2Done = useAppStore((s) => s.m2Done);
+  const m3Done = useAppStore((s) => s.m3Done);
+  const m4Done = useAppStore((s) => s.m4Done);
+  const done = { 1: m1Done, 2: m2Done, 3: m3Done, 4: m4Done } as const;
   const breaches = cps.filter((c) => c.breach).length;
 
   const unlocked = (n: Active) => n === 1 || done[(n - 1) as Active];
