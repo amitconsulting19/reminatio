@@ -87,8 +87,15 @@ export const useAppStore = create<AppState & { simulationRan?: boolean }>()(
     {
       name: "auxilium-app",
       storage: createJSONStorage(() =>
-        typeof window !== "undefined" ? window.sessionStorage : (undefined as unknown as Storage),
+        typeof window !== "undefined"
+          ? window.sessionStorage
+          : ({
+              getItem: () => null,
+              setItem: () => undefined,
+              removeItem: () => undefined,
+            } as unknown as Storage),
       ),
+      skipHydration: true,
     },
   ),
 );
