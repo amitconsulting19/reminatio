@@ -131,6 +131,14 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    // Rehydrate persisted zustand stores on the client only — skipHydration
+    // is set on each store to avoid the SSR getServerSnapshot infinite loop.
+    void import("@/stores/app-store").then((m) => m.useAppStore.persist?.rehydrate());
+    void import("@/stores/session-store").then((m) => m.useSessionStore.persist?.rehydrate());
+    void import("@/stores/notif-store").then((m) => m.useNotifStore.persist?.rehydrate());
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="skip-link">Skip to main content</a>
