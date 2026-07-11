@@ -35,6 +35,7 @@ export function ModuleBar({ active }: { active: Active }) {
             <div key={s.n} className="flex flex-1 items-center gap-3">
               <button
                 type="button"
+                data-testid={`module-bar-step-${s.n}`}
                 disabled={!canGo}
                 onClick={() => canGo && nav({ to: `/sessions/${sessionId}/m${s.n}` as any })}
                 className={[
