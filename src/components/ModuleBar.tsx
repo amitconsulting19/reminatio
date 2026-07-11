@@ -25,7 +25,7 @@ export function ModuleBar({ active }: { active: Active }) {
   const unlocked = (n: Active) => n === 1 || done[(n - 1) as Active];
 
   return (
-    <div className="border-b border-bd bg-bg2/60 px-6 py-3">
+    <div className="border-b border-bd bg-bg2/60 px-6 py-3" data-testid="module-bar">
       <div className="mx-auto flex max-w-7xl items-center gap-3">
         {STEPS.map((s, i) => {
           const isActive = s.n === active;
