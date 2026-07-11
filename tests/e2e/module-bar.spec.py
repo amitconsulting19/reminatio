@@ -88,11 +88,14 @@ async def main() -> int:
         # 3. Reload on M3 to exercise the rehydration path.
         await page.reload(wait_until="domcontentloaded")
         await page.locator('[data-testid="module-bar"]').wait_for(state="visible", timeout=5000)
+        # Wait for persisted store rehydration to complete (✓ appears in step 2).
+        await page.locator('[data-testid="module-bar-step-2"]').get_by_text("✓").wait_for(timeout=5000)
         assert page.url.endswith(f"/sessions/{SESSION_ID}/m3"), page.url
         await page.screenshot(path=str(SCREENSHOTS / "4_reload_m3.png"))
 
         # 4. Verify session id still routes correctly after rehydration.
         await click_step(page, 1)
+
 
         await browser.close()
 
