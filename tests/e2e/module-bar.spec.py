@@ -7,6 +7,7 @@ asserts no console errors leaked out.
 """
 
 import asyncio
+import re
 import json
 import sys
 from pathlib import Path
@@ -63,7 +64,7 @@ async def assert_active(page, n: int):
     )
     # The active pill has border-p400 + bg-p50; assert via visible label.
     label = {1: "ROAM Scoring", 2: "Monte Carlo", 3: "Bow-tie", 4: "Controls"}[n]
-    btn = page.get_by_role("button", name=lambda name, l=label: l in (name or ""))
+    btn = page.get_by_role("button", name=re.compile(re.escape(label)))
     await btn.first.wait_for(state="visible", timeout=5000)
 
 
@@ -93,7 +94,7 @@ async def main() -> int:
 
         # 2. Click through M2 and M3.
         for n, label in [(2, "Monte Carlo"), (3, "Bow-tie")]:
-            await page.get_by_role("button", name=lambda name, l=label: l in (name or "")).first.click()
+            await page.get_by_role("button", name=re.compile(re.escape(label))).first.click()
             await page.wait_for_url(f"**/sessions/{SESSION_ID}/m{n}", timeout=5000)
             await assert_active(page, n)
             await page.screenshot(path=str(SCREENSHOTS / f"{n}_m{n}.png"))
@@ -105,7 +106,7 @@ async def main() -> int:
         await page.screenshot(path=str(SCREENSHOTS / "4_reload_m3.png"))
 
         # 4. Also verify the session id survived rehydration by clicking M1.
-        await page.get_by_role("button", name=lambda name: "ROAM Scoring" in (name or "")).first.click()
+        await page.get_by_role("button", name=re.compile("ROAM Scoring")).first.click()
         await page.wait_for_url(f"**/sessions/{SESSION_ID}/m1", timeout=5000)
         await assert_active(page, 1)
 
