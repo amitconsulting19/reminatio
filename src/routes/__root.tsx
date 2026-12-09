@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Toaster } from "@/components/Toaster";
+import { supabase } from '@/integrations/supabase/client';
 
 function NotFoundComponent() {
   return (
@@ -98,8 +99,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Reminatio — Decision Intelligence Platform" },
       { name: "twitter:description", content: "Cryptographically sealed decision ledger for mining, energy, and infrastructure organisations." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ed448b3f-d232-4381-9288-b1c260cb43ca/id-preview-90c85f71--6008e967-9b9d-4d7a-a88c-f53739e6e327.lovable.app-1783658263648.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/ed448b3f-d232-4381-9288-b1c260cb43ca/id-preview-90c85f71--6008e967-9b9d-4d7a-a88c-f53739e6e327.lovable.app-1783658263648.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -134,6 +133,16 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
+      void router.invalidate();
+      if (event !== 'SIGNED_OUT') void queryClient.invalidateQueries();
+    });
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
 
   useEffect(() => {
     // Rehydrate persisted zustand stores on the client only — skipHydration

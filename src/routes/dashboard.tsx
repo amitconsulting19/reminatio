@@ -109,7 +109,9 @@ function Dashboard() {
   const openSession = (id: string, mod: number) => {
     setActive(id);
     setFlags({ sessionStarted: true, activeSessionId: id });
-    nav({ to: `/sessions/${id}/m${mod}` as const });
+    const routes = { 1: "/sessions/$id/m1", 2: "/sessions/$id/m2", 3: "/sessions/$id/m3", 4: "/sessions/$id/m4" } as const;
+    const to = routes[mod as keyof typeof routes] ?? routes[1];
+    nav({ to, params: { id } });
   };
 
   return (

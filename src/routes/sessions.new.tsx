@@ -533,7 +533,7 @@ function WizardPage() {
             <button
               ref={launchBtn}
               type="button"
-              onClick={() => nav({ to: "/sessions/SES-2852/m1" })}
+              onClick={() => nav({ to: "/sessions/$id/m1", params: { id: "SES-2852" } })}
               className="inline-flex items-center gap-2 rounded-full bg-p800 px-8 py-3 text-cream hover:bg-p700"
               style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", letterSpacing: "0.14em", textTransform: "uppercase", fontWeight: 500 }}
             >

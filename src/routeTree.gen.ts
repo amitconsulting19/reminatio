@@ -10,7 +10,6 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as RequestAccessRouteImport } from './routes/request-access'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as AuditRouteImport } from './routes/audit'
@@ -26,11 +25,6 @@ import { Route as SessionsIdM1RouteImport } from './routes/sessions.$id.m1'
 const RequestAccessRoute = RequestAccessRouteImport.update({
   id: '/request-access',
   path: '/request-access',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
@@ -95,7 +89,6 @@ export interface FileRoutesByFullPath {
   '/audit': typeof AuditRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
   '/request-access': typeof RequestAccessRoute
   '/sessions/new': typeof SessionsNewRoute
   '/sessions/$id/m1': typeof SessionsIdM1Route
@@ -110,7 +103,6 @@ export interface FileRoutesByTo {
   '/audit': typeof AuditRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
   '/request-access': typeof RequestAccessRoute
   '/sessions/new': typeof SessionsNewRoute
   '/sessions/$id/m1': typeof SessionsIdM1Route
@@ -126,7 +118,6 @@ export interface FileRoutesById {
   '/audit': typeof AuditRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
-  '/login': typeof LoginRoute
   '/request-access': typeof RequestAccessRoute
   '/sessions/new': typeof SessionsNewRoute
   '/sessions/$id/m1': typeof SessionsIdM1Route
@@ -143,7 +134,6 @@ export interface FileRouteTypes {
     | '/audit'
     | '/dashboard'
     | '/forgot-password'
-    | '/login'
     | '/request-access'
     | '/sessions/new'
     | '/sessions/$id/m1'
@@ -158,7 +148,6 @@ export interface FileRouteTypes {
     | '/audit'
     | '/dashboard'
     | '/forgot-password'
-    | '/login'
     | '/request-access'
     | '/sessions/new'
     | '/sessions/$id/m1'
@@ -173,7 +162,6 @@ export interface FileRouteTypes {
     | '/audit'
     | '/dashboard'
     | '/forgot-password'
-    | '/login'
     | '/request-access'
     | '/sessions/new'
     | '/sessions/$id/m1'
@@ -189,7 +177,6 @@ export interface RootRouteChildren {
   AuditRoute: typeof AuditRoute
   DashboardRoute: typeof DashboardRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
-  LoginRoute: typeof LoginRoute
   RequestAccessRoute: typeof RequestAccessRoute
   SessionsNewRoute: typeof SessionsNewRoute
   SessionsIdM1Route: typeof SessionsIdM1Route
@@ -206,13 +193,6 @@ declare module '@tanstack/react-router' {
       path: '/request-access'
       fullPath: '/request-access'
       preLoaderRoute: typeof RequestAccessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -301,7 +281,6 @@ const rootRouteChildren: RootRouteChildren = {
   AuditRoute: AuditRoute,
   DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
-  LoginRoute: LoginRoute,
   RequestAccessRoute: RequestAccessRoute,
   SessionsNewRoute: SessionsNewRoute,
   SessionsIdM1Route: SessionsIdM1Route,
